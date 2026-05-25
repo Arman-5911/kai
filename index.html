@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monk Mode OS | Student Developer Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside>
+      <div class="brand">
+        <h1>🔥 Monk Mode OS</h1>
+        <p>Clean realistic dashboard for student life, coding, discipline, Japanese and financial foundation.</p>
+      </div>
+
+      <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">🌙 Dark Mode</button>
+
+      <div class="nav">
+        <button class="active" onclick="openPage('dashboard', this)">🏠 Dashboard</button>
+        <button onclick="openPage('routine', this)">📅 Routine</button>
+        <button onclick="openPage('timer', this)">⏱ Focus Timer</button>
+        <button onclick="openPage('roadmap', this)">💻 Roadmap</button>
+        <button onclick="openPage('reminders', this)">🔔 Reminders</button>
+        <button onclick="openPage('projects', this)">🧩 Projects</button>
+        <button onclick="openPage('money', this)">💰 Money</button>
+        <button onclick="openPage('japanese', this)">🇯🇵 Japanese</button>
+        <button onclick="openPage('goals', this)">🎯 Goals</button>
+        <button onclick="openPage('rules', this)">🚫 Rules</button>
+        <button onclick="openPage('reflection', this)">📝 Reflection</button>
+        <button onclick="openPage('analytics', this)">📊 Analytics</button>
+        <button onclick="openPage('focusmode', this)">🎯 Focus Mode</button>
+      </div>
+
+      <div class="sidebar-box">
+        <h3>System Rule</h3>
+        <p>Open one section. Finish the task. Then move to next. Less switching = more focus.</p>
+      </div>
+    </aside>
+
+    <main>
+      <div class="topbar">
+        <div>
+          <h2 id="pageTitle">Dashboard</h2>
+          <p id="pageSub">Your full Monk Mode control center.</p>
+        </div>
+        <div class="date-pill" id="dateView">Today</div>
+      </div>
+
+      <div class="page active" id="dashboard">
+        <div class="hero">
+          <div>
+            <span class="tag">Student + Future Developer</span>
+            <h1>Build focus, skills, body and money discipline.</h1>
+            <p>This app is divided into realistic sections. Only one section opens at a time so you do not feel overloaded. Track your day, code daily, learn Japanese, save money and reflect at night.</p>
+          </div>
+
+          <div class="card">
+            <label>Today's Main Mission</label>
+            <input id="missionInput" placeholder="Example: Finish JS DOM project" />
+            <button onclick="saveMission()">Save Mission</button>
+            <p id="missionView" class="mt-text">No mission set yet.</p>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <p>Daily Progress</p>
+            <h3 id="progressText">0%</h3>
+            <div class="progress"><div class="fill" id="progressFill"></div></div>
+          </div>
+          <div class="stat"><p>Completed Tasks</p><h3 id="completedText">0/0</h3></div>
+          <div class="stat"><p>Discipline Level</p><h3 id="levelText">Beginner</h3></div>
+          <div class="stat"><p>Current Streak</p><h3><span id="streakText">0</span> Days</h3></div>
+        </div>
+
+        <section>
+          <div class="section-head">
+            <div>
+              <h2>Today Overview</h2>
+              <p>Use sidebar to open each section separately.</p>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="card"><h3>Morning</h3><p>No phone. Water. Stretching. First deep study session.</p></div>
+            <div class="card"><h3>Evening</h3><p>Workout, deep coding, project building and Japanese practice.</p></div>
+            <div class="card"><h3>Night</h3><p>Reflection, light learning and sleep discipline.</p></div>
+          </div>
+        </section>
+      </div>
+
+      <div class="page" id="routine">
+        <section>
+          <div class="section-head">
+            <div>
+              <h2>Daily Routine</h2>
+              <p>Order-wise realistic routine. Complete one block at a time.</p>
+            </div>
+            <button class="btn-red small-btn" onclick="resetDailyOnly()">Reset Today</button>
+          </div>
+          <div class="timeline" id="taskList"></div>
+        </section>
+      </div>
+
+      <div class="page" id="timer">
+        <section>
+          <div class="section-head">
+            <div>
+              <h2>Deep Work Focus Timer</h2>
+              <p>Best for coding, DSA, college study and project building.</p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card timer-box">
+              <p class="label">50 Minute Focus</p>
+              <div class="timer" id="timerDisplay">50:00</div>
+              <div class="btn-row">
+                <button onclick="startTimer()">Start</button>
+                <button class="btn-dark" onclick="pauseTimer()">Pause</button>
+              </div>
+              <button class="btn-yellow mt-btn" onclick="resetTimer()">Reset Timer</button>
+            </div>
+
+            <div class="card">
+              <h3>Focus Rules</h3>
+              <ul>
+                <li>Phone away from table.</li>
+                <li>No lyrics music.</li>
+                <li>One main task only.</li>
+                <li>Write output after session.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="page" id="roadmap">
+        <section>
+          <div class="section-head">
+            <div>
+              <h2>Developer Roadmap</h2>
+              <p>Realistic path from basics to portfolio.</p>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="card"><h3>Month 1–2</h3><ul><li>HTML semantic tags</li><li>CSS flex/grid</li><li>JavaScript basics</li><li>DOM mini projects</li></ul></div>
+            <div class="card"><h3>Month 3–4</h3><ul><li>React basics</li><li>Tailwind CSS</li><li>Git/GitHub</li><li>API projects</li></ul></div>
+            <div class="card"><h3>Month 5–6</h3><ul><li>Portfolio website</li><li>Dashboard projects</li><li>Freelancing profile</li><li>Client-ready work</li></ul></div>
+          </div>
+        </section>
+
+        <section>
+          <div class="section-head">
+            <div>
+              <h2>Japanese Learning Roadmap</h2>
+              <p>Simple roadmap for Japan goal. Follow slowly but daily.</p>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="card"><h3>Month 1: Script Base</h3><ul><li>Hiragana full chart</li><li>Katakana full chart</li><li>Daily 10 characters writing</li><li>Basic greetings</li></ul></div>
+            <div class="card"><h3>Month 2: Basic Words</h3><ul><li>Numbers, days, time</li><li>Family, college, food words</li><li>50 useful verbs</li><li>5 words daily revision</li></ul></div>
+            <div class="card"><h3>Month 3: Sentence Structure</h3><ul><li>Particles: は, が, を, に, で</li><li>Simple present/past tense</li><li>Daily 5 small sentences</li><li>Listening 10 min daily</li></ul></div>
+            <div class="card"><h3>Month 4: Conversation</h3><ul><li>Self introduction</li><li>College and work talk</li><li>Shopping/travel phrases</li><li>Shadowing 10 min daily</li></ul></div>
+            <div class="card"><h3>Month 5: JLPT N5 Prep</h3><ul><li>N5 grammar</li><li>N5 vocabulary</li><li>Kanji basics</li><li>Mock questions weekly</li></ul></div>
+            <div class="card"><h3>Month 6: Practical Japan Use</h3><ul><li>Interview intro</li><li>Developer words in Japanese</li><li>Daily diary in Japanese</li><li>Prepare for N5/N4 path</li></ul></div>
+          </div>
+        </section>
+      </div>
+
+      <div class="page" id="reminders">
+        <section>
+          <div class="section-head">
+            <div>
+              <h2>Reminder Notification System</h2>
+              <p>Add reminders. Browser will notify you when the time comes while this page is open.</p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <label>Reminder Task</label>
+              <input id="reminderText" placeholder="Example: Start Deep Work Session #2" />
+              <label>Reminder Time</label>
+              <input id="reminderTime" type="time" />
+              <button onclick="addReminder()">Add Reminder</button>
+              <button class="btn-dark mt-btn" onclick="requestNotificationPermission()">Allow Notifications</button>
+            </div>
+
+            <div class="card">
+              <h3>Your Reminders</h3>
+              <div id="reminderList" class="list"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="page" id="projects">
+        <section>
+          <div class="section-head">
+            <div>
+              <h2>Project Builder</h2>
+              <p>Add and manage your coding projects.</p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <label>Project Name</label>
+              <input id="projectInput" placeholder="Anime website, dashboard, portfolio..." />
+              <select id="projectStatus">
+                <option>Idea</option>
+                <option>Building</option>
+                <option>Completed</option>
+              </select>
+              <button onclick="addProject()">Add Project</button>
+            </div>
+
+            <div class="card">
+              <h3>Your Projects</h3>
+              <div class="list" id="projectList"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="page" id="money">
+        <section>
+          <div class="section-head">
+            <div>
+              <h2>Financial Foundation</h2>
+              <p>Track savings, expenses and real balance.</p>
+            </div>
+          </div>
+
+          <div class="stats money-stats">
+            <div class="stat"><p>Total Saved</p><h3>₹<span id="savingView">0</span></h3></div>
+            <div class="stat"><p>Total Spent</p><h3>₹<span id="spentView">0</span></h3></div>
+            <div class="stat"><p>Current Balance</p><h3>₹<span id="balanceView">0</span></h3></div>
+            <div class="stat"><p>Saving Status</p><h3 id="moneyStatus">Stable</h3></div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h3>Add Saving</h3>
+              <label>Saving Amount ₹</label>
+              <input type="number" id="savingInput" placeholder="Example: 500" />
+              <button class="btn-green" onclick="addSaving()">Add Saving</button>
+            </div>
+
+            <div class="card">
+              <h3>Add Expense</h3>
+              <label>Expense Title</label>
+              <input id="expenseTitle" placeholder="Example: Internet Recharge" />
+              <label>Expense Amount ₹</label>
+              <input type="number" id="expenseInput" placeholder="Example: 299" />
+              <button class="btn-red" onclick="addExpense()">Add Expense</button>
+            </div>
+          </div>
+
+          <div class="card transaction-card">
+            <div class="section-head">
+              <div>
+                <h2>Transaction History</h2>
+                <p>Track where your money goes.</p>
+              </div>
+            </div>
+            <div id="transactionList" class="list"></div>
+          </div>
+        </section>
+      </div>
+
+      <div class="page" id="japanese">
+        <section>
+          <div class="section-head">
+            <div>
+              <h2>Japanese Practice</h2>
+              <p>No English practice section. Only Japan goal basics.</p>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="card"><h3>Script</h3><p>Hiragana 5 characters daily. Then Katakana.</p></div>
+            <div class="card"><h3>Vocabulary</h3><p>Learn 5 useful words daily: greeting, work, college, coding, travel.</p></div>
+            <div class="card"><h3>Speaking</h3><p>Repeat simple phrases loudly for 5 minutes.</p></div>
+          </div>
+        </section>
+      </div>
+
+      <div class="page" id="goals">
+        <section>
+          <div class="section-head">
+            <div>
+              <h2>Weekly Goals</h2>
+              <p>Keep only 3 to 5 realistic goals.</p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <input id="goalInput" placeholder="Example: Complete CSS grid and one project" />
+              <button onclick="addGoal()">Add Goal</button>
+            </div>
+
+            <div class="card">
+              <h3>Goal List</h3>
+              <div id="goalList" class="list"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="page" id="rules">
+        <section>
+          <div class="section-head">
+            <div>
+              <h2>Monk Mode Rules</h2>
+              <p>Strict limits that protect focus.</p>
+            </div>
+          </div>
+
+          <div class="rules">
+            <div class="rule"><span>Reels / Shorts</span><span class="pill">Max 20 min</span></div>
+            <div class="rule"><span>Gaming</span><span class="pill">Weekend only</span></div>
+            <div class="rule"><span>Social validation</span><span class="pill">Avoid</span></div>
+            <div class="rule"><span>Gossip groups</span><span class="pill">Avoid</span></div>
+            <div class="rule"><span>Daily coding</span><span class="pill">Must</span></div>
+            <div class="rule"><span>Fitness</span><span class="pill">Must</span></div>
+            <div class="rule"><span>Reading</span><span class="pill">Daily</span></div>
+            <div class="rule"><span>Saving money</span><span class="pill">Weekly</span></div>
+          </div>
+        </section>
+      </div>
+
+      <div class="page" id="analytics">
+        <section>
+          <div class="section-head">
+            <div>
+              <h2>Performance Analytics</h2>
+              <p>Track your consistency and discipline growth.</p>
+            </div>
+          </div>
+
+          <div class="stats">
+            <div class="stat"><p>Total XP</p><h3 id="xpView">0</h3></div>
+            <div class="stat"><p>Focus Sessions</p><h3 id="focusSessions">0</h3></div>
+            <div class="stat"><p>Water Intake</p><h3><span id="waterView">0</span>L</h3></div>
+            <div class="stat"><p>Focus Score</p><h3 id="focusScore">0</h3></div>
+          </div>
+
+          <div class="grid-3">
+            <div class="card">
+              <h3>Daily Quote</h3>
+              <p id="quoteText">Discipline creates freedom.</p>
+            </div>
+
+            <div class="card">
+              <h3>Water Tracker</h3>
+              <input type="number" id="waterInput" placeholder="Add water in liters" />
+              <button class="btn-green" onclick="addWater()">Add Water</button>
+            </div>
+
+            <div class="card">
+              <h3>XP Level</h3>
+              <p id="xpLevel">Beginner</p>
+              <div class="progress"><div class="fill" id="xpFill"></div></div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="section-head">
+            <div>
+              <h2>Japanese Quiz</h2>
+              <p>Quick memory practice for Hiragana/Katakana.</p>
+            </div>
+          </div>
+
+          <div class="card quiz-card">
+            <h3 id="kanaQuestion">あ</h3>
+            <input id="kanaAnswer" placeholder="Write romaji answer" />
+            <button onclick="checkKanaQuiz()">Check Answer</button>
+            <p id="kanaResult" class="mt-text"></p>
+          </div>
+        </section>
+      </div>
+
+      <div class="page" id="focusmode">
+        <section>
+          <div class="section-head">
+            <div>
+              <h2>Deep Focus Mode</h2>
+              <p>Minimal distraction-free mode.</p>
+            </div>
+          </div>
+
+          <div class="card focus-card">
+            <h1>FOCUS</h1>
+            <p>Close everything unnecessary. Only one task matters now.</p>
+
+            <label>Your Focus Task</label>
+            <input id="focusTaskInput" placeholder="Example: Complete JavaScript DOM project" />
+            <button onclick="saveFocusTask()">Save Focus Task</button>
+
+            <div class="focus-task-box">
+              <p>Current Task</p>
+              <h3 id="focusTaskView">No focus task set.</h3>
+            </div>
+
+            <div class="timer focus-timer" id="focusTimerDisplay">50:00</div>
+
+            <div class="btn-row">
+              <button onclick="startTimer()">Start</button>
+              <button class="btn-dark" onclick="pauseTimer()">Pause</button>
+            </div>
+
+            <button class="btn-yellow mt-btn" onclick="resetTimer()">Reset Timer</button>
+          </div>
+        </section>
+      </div>
+
+      <div class="page" id="reflection">
+        <section>
+          <div class="section-head">
+            <div>
+              <h2>Night Reflection</h2>
+              <p>End the day with clarity.</p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <label>Aaj kya seekha?</label>
+              <textarea id="learned"></textarea>
+
+              <label>Kya waste kiya?</label>
+              <textarea id="wasted"></textarea>
+
+              <label>Kal ka target kya hai?</label>
+              <textarea id="target"></textarea>
+
+              <button onclick="saveReflection()">Save Reflection</button>
+            </div>
+
+            <div class="card">
+              <h3>Quick Notes</h3>
+              <input id="noteInput" placeholder="Write quick idea or reminder" />
+              <button onclick="addNote()">Add Note</button>
+              <div id="noteList" class="list"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="footer-note">🔥 One section. One task. One clean win at a time.</div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
